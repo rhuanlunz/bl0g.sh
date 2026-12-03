@@ -404,6 +404,9 @@ pre code {
   color: var(--accent);
   font-weight: bold;
 }
+.fetch-info dt {
+  overflow-wrap: anywhere;
+}
 .fetch-rule {
   color: var(--muted);
   margin-bottom: 12px;
@@ -787,7 +790,7 @@ pre code {
 }
 .fetch-info dl > div {
   display: grid;
-  grid-template-columns: 8ch minmax(0, 1fr);
+  grid-template-columns: max(10ch, 30%) minmax(0, 1fr);
   gap: 15px;
   margin-bottom: 4px;
 }

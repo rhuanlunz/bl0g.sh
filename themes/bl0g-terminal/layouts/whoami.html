@@ -21,8 +21,9 @@
         {{ range slice "host" "shell" "interests" "status" }}
           {{ if index $profile . }}<div data-fetch-line><dt>{{ title . }}</dt><dd>{{ index $profile . }}</dd></div>{{ end }}
         {{ end }}
-        <div data-fetch-line><dt>Posts</dt><dd>{{ len (where site.RegularPages "Section" "posts") }}</dd></div>
-        <div data-fetch-line><dt>Generator</dt><dd>Hugo</dd></div>
+        {{ range $profile.fields }}
+          <div data-fetch-line><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+        {{ end }}
       </dl>
       <div class="fetch-colors" aria-hidden="true" data-fetch-line>
         {{ range slice "#2f2f2f" "#ff002f" "#846161" "#ffbac8" "#91c99a" "#d8b46b" "#e0c3c9" }}
