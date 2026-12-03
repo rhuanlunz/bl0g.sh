@@ -10,5 +10,5 @@ desktop e mobile. Verifique que as animações se repetem após recarregar, que 
 revisita por link as suprime e que movimento reduzido apresenta o conteúdo
 diretamente.
 
-No post de teste, ative um link do sumário e confira a rolagem até a seção.
+Em um artigo com sumário, ative um de seus links e confira a rolagem até a seção.
 Com movimento reduzido, a seção deve aparecer imediatamente.
