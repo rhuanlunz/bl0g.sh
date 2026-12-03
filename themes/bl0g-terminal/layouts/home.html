@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main id="home" class="home">
+  <div>
+    <h1>{{ site.Title }}</h1>
+    <div class="typing" data-type>{{ site.Params.subtitle }}</div>
+    <div class="home-links">
+      <a href="{{ "posts/" | relURL }}">posts →</a>
+      <a href="{{ "whoami/" | relURL }}">whoami →</a>
+    </div>
+    <div class="status">online · {{ len (where site.RegularPages "Section" "posts") }} posts</div>
+  </div>
+</main>
+{{ end }}

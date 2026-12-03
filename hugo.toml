@@ -1,0 +1,27 @@
+baseURL = 'https://rhuanlunz.github.io/bl0g.sh/'
+languageCode = 'pt-BR'
+title = 'bl0g.sh'
+theme = 'bl0g-terminal'
+
+[taxonomies]
+tag = 'tags'
+
+[markup.highlight]
+noClasses = true
+style = 'monokai'
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+
+[params]
+description = 'Artigos técnicos e anotações de estudo.'
+subtitle = 'hoje, codar é tipo um hobby.'
+
+[params.profile]
+user = 'guest'
+host = 'bl0g.sh'
+shell = '/bin/bash'
+interests = 'cybersecurity, CTFs, dev'
+status = 'always learning'
+catSource = 'https://x.com/cmmena_/status/2120531087055282663'

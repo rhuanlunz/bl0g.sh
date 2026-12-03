@@ -1,0 +1,11 @@
+<nav aria-label="Navegação principal">
+  <div>
+    {{ $active := "" }}
+    {{ if .IsHome }}{{ $active = "home" }}
+    {{ else if eq .Section "posts" }}{{ $active = "posts" }}
+    {{ else if eq .Path "/whoami" }}{{ $active = "whoami" }}{{ end }}
+    {{ range slice (dict "name" "home" "path" "") (dict "name" "posts" "path" "posts/") (dict "name" "whoami" "path" "whoami/") }}
+      <a href="{{ .path | relURL }}"{{ if eq $active .name }} class="active" aria-current="page"{{ end }}>{{ .name }}</a>
+    {{ end }}
+  </div>
+</nav>

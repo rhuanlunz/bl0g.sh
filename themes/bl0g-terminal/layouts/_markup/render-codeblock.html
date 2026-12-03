@@ -1,0 +1,9 @@
+<div class="codebox">
+  <div class="codehead">
+    <span>{{ .Type | default "text" }}</span>
+    <button type="button" data-copy hidden>[ copy ]</button>
+    <span class="sr-only" role="status"></span>
+  </div>
+  {{ (transform.HighlightCodeBlock .).Wrapped }}
+</div>
+{{- "" -}}

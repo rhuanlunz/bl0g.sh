@@ -1,0 +1,36 @@
+{{ define "main" }}
+<main id="whoami" class="about">
+  <h1>whoami</h1>
+  <p class="prompt" data-type>$ fetch</p>
+  {{ $profile := site.Params.profile }}
+  <div class="fetch-layout">
+    <div class="fetch-art" data-fetch-line>
+      {{ with $profile.catgif }}
+        <img src="{{ . | relURL }}" alt="Gato">
+      {{ else }}
+<pre aria-label="Gato em arte ASCII"> /\_/\
+( o.o )
+ &gt; ^ &lt;</pre>
+      {{ end }}
+      {{ with $profile.catsource }}<a href="{{ . }}" class="cat-source" rel="noopener noreferrer" target="_blank">[ cat.gif ↗ ]</a>{{ end }}
+    </div>
+    <div class="fetch-info">
+      <div class="fetch-host" data-fetch-line><strong>{{ $profile.user }}</strong>@<strong>{{ $profile.host }}</strong></div>
+      <div class="fetch-rule" aria-hidden="true" data-fetch-line>────────────────────</div>
+      <dl>
+        {{ range slice "host" "shell" "interests" "status" }}
+          {{ if index $profile . }}<div data-fetch-line><dt>{{ title . }}</dt><dd>{{ index $profile . }}</dd></div>{{ end }}
+        {{ end }}
+        <div data-fetch-line><dt>Posts</dt><dd>{{ len (where site.RegularPages "Section" "posts") }}</dd></div>
+        <div data-fetch-line><dt>Generator</dt><dd>Hugo</dd></div>
+      </dl>
+      <div class="fetch-colors" aria-hidden="true" data-fetch-line>
+        {{ range slice "#2f2f2f" "#ff002f" "#846161" "#ffbac8" "#91c99a" "#d8b46b" "#e0c3c9" }}
+          <i style="background:{{ . | safeCSS }}"></i>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+  {{ .Content }}
+</main>
+{{ end }}

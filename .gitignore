@@ -1,2 +1,6 @@
-.venv
-__pycache__
+/.tools/
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/.venv/
+__pycache__/

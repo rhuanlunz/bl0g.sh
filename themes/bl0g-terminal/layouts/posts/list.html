@@ -1,0 +1,45 @@
+{{ define "scripts" }}{{ partial "script.html" "posts" }}{{ end }}
+{{ define "main" }}
+<main id="posts">
+  <h1>posts</h1>
+  <p class="prompt" data-type>$ ls -lah posts</p>
+  <div class="toolbar" hidden>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" placeholder="search posts..." aria-label="Pesquisar posts" autocomplete="off">
+      <button id="clearSearch" type="button" aria-label="Limpar pesquisa" hidden>×</button>
+    </div>
+    <div class="tag-picker">
+      <button type="button" id="tagToggle" class="tag-toggle" aria-expanded="false" aria-controls="tagOptions">
+        <span class="tag-symbol" aria-hidden="true">#</span><span id="tagLabel">all tags</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="tagOptions" class="tag-options" role="group" aria-label="Tags disponíveis" hidden>
+        <button type="button" data-tag="" aria-pressed="true">all tags <span aria-hidden="true">✓</span></button>
+        {{ range site.Taxonomies.tags.Alphabetical }}
+          <button type="button" data-tag="{{ .Page.LinkTitle | lower }}" aria-pressed="false">#{{ .Page.LinkTitle | lower }} <span aria-hidden="true"></span></button>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+  <table class="listing">
+    <thead><tr><th scope="col">DATE</th><th scope="col">NAME</th><th scope="col">TAGS</th><th scope="col" aria-label="Abrir"></th></tr></thead>
+    <tbody id="rows">
+      {{ range .RegularPages.ByDate.Reverse }}
+      <tr>
+        <td class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></td>
+        <td class="post-info">
+          <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+        </td>
+        <td><div class="row-tags">
+          {{ range .GetTerms "tags" }}<button type="button" data-tag="{{ .LinkTitle | lower }}" disabled>#{{ .LinkTitle | lower }}</button>{{ end }}
+        </div></td>
+        <td><a href="{{ .RelPermalink }}" aria-label="Abrir {{ .Title }}">→</a></td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  <p id="count" class="count" aria-live="polite">{{ len .RegularPages }} file(s) found</p>
+</main>
+{{ end }}

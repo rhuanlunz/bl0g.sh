@@ -1,0 +1,29 @@
+{{ define "scripts" }}{{ partial "script.html" "post" }}{{ end }}
+{{ define "main" }}
+<main id="article">
+  <div class="crumb"><a href="{{ "posts/" | relURL }}">posts</a> / {{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}</div>
+  <div class="article-layout{{ if not .Fragments.Headings }} no-toc{{ end }}">
+    <article class="article-body">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+      <div class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span>~ {{ .ReadingTime }} min read</span>
+      </div>
+      {{ with .GetTerms "tags" }}<div class="tags">
+        {{ range . }}<span>#{{ .LinkTitle | lower }}</span>{{ end }}
+      </div>{{ end }}
+      <hr>
+      {{ .Content }}
+      <hr>
+      <a class="accent" href="{{ "posts/" | relURL }}">← back to posts</a>
+    </article>
+    {{ if .Fragments.Headings }}
+    <aside class="toc" aria-label="Sumário">
+      <span class="accent">$ contents</span>
+      {{ .TableOfContents }}
+    </aside>
+    {{ end }}
+  </div>
+</main>
+{{ end }}
